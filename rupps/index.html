@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<title>Nagaraj Appreciation Society 👑</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --cream:#FFF6E9;
+    --orange:#FF7A33;
+    --pink:#FF4D8D;
+    --purple:#6C3FC5;
+    --dark:#2B1B3D;
+    --yellow:#FFC93C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Comic Sans MS','Trebuchet MS',cursive,sans-serif;
+    background:linear-gradient(135deg,var(--cream),#FFE3C2);
+    color:var(--dark);
+    overflow-x:hidden;
+  }
+  header{
+    text-align:center;
+    padding:60px 20px 30px;
+    position:relative;
+  }
+  header h1{
+    font-size:3em;
+    color:var(--purple);
+    text-shadow:3px 3px 0 var(--yellow);
+    margin:0;
+    animation:wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{transform:rotate(-2deg);}
+    50%{transform:rotate(2deg);}
+  }
+  header p{
+    font-size:1.3em;
+    color:var(--orange);
+    margin-top:10px;
+  }
+  .floating-hearts span{
+    position:absolute;
+    font-size:1.5em;
+    animation:float 6s linear infinite;
+    opacity:0.8;
+  }
+  @keyframes float{
+    0%{transform:translateY(100vh) scale(0.5);opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-20vh) scale(1.3);opacity:0;}
+  }
+  .card{
+    max-width:700px;
+    margin:30px auto;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:8px 8px 0 var(--purple);
+    border:4px dashed var(--pink);
+    text-align:center;
+  }
+  .card h2{
+    color:var(--pink);
+  }
+  .titles{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    margin-top:20px;
+  }
+  .titles span{
+    background:var(--yellow);
+    padding:8px 16px;
+    border-radius:20px;
+    font-weight:bold;
+    box-shadow:3px 3px 0 var(--orange);
+    transition:transform 0.2s;
+  }
+  .titles span:hover{
+    transform:scale(1.1) rotate(-3deg);
+    background:var(--pink);
+    color:white;
+  }
+  button{
+    background:var(--purple);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    font-size:1.1em;
+    border-radius:50px;
+    cursor:pointer;
+    margin-top:20px;
+    box-shadow:4px 4px 0 var(--dark);
+    font-family:inherit;
+    transition:transform 0.15s;
+  }
+  button:active{
+    transform:translate(3px,3px);
+    box-shadow:1px 1px 0 var(--dark);
+  }
+  #meterResult{
+    font-size:1.5em;
+    margin-top:15px;
+    font-weight:bold;
+    color:var(--orange);
+    min-height:40px;
+  }
+  .jokes{
+    text-align:left;
+    margin-top:15px;
+  }
+  .jokes li{
+    margin-bottom:12px;
+    background:#FFF0DC;
+    padding:10px 15px;
+    border-radius:12px;
+    border-left:5px solid var(--orange);
+  }
+  footer{
+    text-align:center;
+    padding:30px;
+    color:var(--purple);
+    font-style:italic;
+  }
+  #loveMeter{
+    width:100%;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    height:30px;
+    margin-top:10px;
+  }
+  #loveFill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--pink),var(--orange));
+    transition:width 1.2s ease-out;
+    text-align:right;
+    color:white;
+    font-weight:bold;
+    line-height:30px;
+    padding-right:8px;
+  }
+
+  /* image gallery */
+  .gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:25px;
+  }
+  .imgbox{
+    width:130px;
+    height:130px;
+    background:var(--cream);
+    border:4px dashed var(--purple);
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:2.2em;
+    transition:transform 0.2s;
+    user-select:none;
+  }
+  .imgbox:hover{
+    transform:scale(1.08) rotate(-2deg);
+  }
+  .imgbox.revealed{
+    border-style:solid;
+    border-color:var(--pink);
+    animation:pop 0.5s ease;
+  }
+  @keyframes pop{
+    0%{transform:scale(0.3) rotate(0deg);opacity:0;}
+    60%{transform:scale(1.15) rotate(8deg);opacity:1;}
+    100%{transform:scale(1) rotate(0deg);}
+  }
+  .imgbox img{
+    display:none;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:16px;
+  }
+  .imgbox.revealed img{
+    display:block;
+  }
+  .imgbox.revealed{
+    font-size:0;
+  }
+  .confetti-piece{
+    position:fixed;
+    top:-20px;
+    font-size:1.4em;
+    pointer-events:none;
+    animation:confettiFall 2.2s ease-in forwards;
+    z-index:999;
+  }
+  @keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(100vh) rotate(360deg);opacity:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="hearts"></div>
+
+<header>
+  <h1>🎉 Official Nagaraj Appreciation Site 🎉</h1>
+  <p>Curated with love (and a little drama) by Gopika 💕</p>
+</header>
+
+<div class="card">
+  <h2>Who is Nagaraj?</h2>
+  <p>Loosu ponnu Gopika oda kadhal payyan. Looks aana hero, vaakku kuduthana keep panna mudiyathu, but tea kekka maatraan illa. World famous (in Gopika's heart) for his "5 minutes" that always becomes 50.</p>
+  <div class="titles">
+    <span>👑 King of my heart</span>
+    <span>🍵 Tea Time Specialist</span>
+    <span>😴 Pro Napper</span>
+    <span>📱 Status Viewer, Reply Skipper</span>
+    <span>🥹 Gopika's Weakness</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>💘 Nagaraj-Gopika Love Meter</h2>
+  <p>Click pannu, romba scientific ah irukum (illa)</p>
+  <button onclick="checkLove()">Calculate Love %</button>
+  <div id="loveMeter"><div id="loveFill"></div></div>
+  <div id="meterResult"></div>
+</div>
+
+<div class="card">
+  <h2>😂 Nagaraj Jokes Corner</h2>
+  <ul class="jokes">
+    <li>Nagaraj sonna "Naan vara 5 nimisham" na, Gopika oda calendar la adhu 5 days ah maarum.</li>
+    <li>Nagaraj oda favourite exercise: phone ah thookuradhu, but Gopika msg ku reply pannardhuku kai vaikkadhu.</li>
+    <li>Nagaraj veetla "saaptiya?" nu kekkum munnadiye, Gopika 3 thadava kettiruppa.</li>
+    <li>Nagaraj sleep mode ON pannina, World War 3 vandhalum eluppa mudiyathu.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>🖼️ Click pannu, Surprise Pic varum!</h2>
+  <p>Ovvoru box click pannina oru cute pic + confetti pop-up aagum 🎊</p>
+  <div class="gallery" id="gallery">
+    <div class="imgbox" data-icon="couple">❓<img src="img1.jpeg" alt="pic1"></div>
+    <div class="imgbox" data-icon="heart">❓<img src="img2.jpeg" alt="pic2"></div>
+    <div class="imgbox" data-icon="tea">❓<img src="img3.jpeg" alt="pic3"></div>
+    <div class="imgbox" data-icon="sleep">❓<img src="img4.jpeg" alt="pic4"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>💌 Surprise Message for Nagaraj</h2>
+  <button onclick="surprise()">Click here Nagaraj 👀</button>
+  <p id="surpriseText" style="font-size:1.2em;font-weight:bold;color:var(--purple);margin-top:15px;"></p>
+</div>
+
+<footer>
+  Made with 💜, Tamil-ponnu sarcasm, and unlimited kadhal by Gopika.<br>
+  Nagaraj... innum konjam fast ah reply pannu da 😤
+</footer>
+
+<script>
+  // floating hearts
+  const heartsContainer = document.getElementById('hearts');
+  const emojis = ['❤️','💜','💛','💘','😘'];
+  for(let i=0;i<15;i++){
+    const span = document.createElement('span');
+    span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left = Math.random()*100+'vw';
+    span.style.animationDuration = (4+Math.random()*4)+'s';
+    span.style.animationDelay = (Math.random()*5)+'s';
+    heartsContainer.appendChild(span);
+  }
+
+  function checkLove(){
+    const percent = Math.floor(85 + Math.random()*16);
+    const fill = document.getElementById('loveFill');
+    fill.style.width = percent + '%';
+    fill.textContent = percent + '%';
+    const result = document.getElementById('meterResult');
+    const lines = [
+      "Aiyyo! Idhu romba alavuku love da! 😍",
+      "Scientific ah paarthaa kooda, idhu true love thaan!",
+      "Nagaraj reply seyyala na kooda, idhu unmai kadhal 💖",
+      "Calculator kooda shock aagiduchu intha number paathu!"
+    ];
+    result.textContent = lines[Math.floor(Math.random()*lines.length)];
+  }
+
+  function surprise(){
+    const msgs = [
+      "Nee enaku romba pidikum Nagaraj... aana fast ah reply pannu 😤❤️",
+      "Indha site ah paathu nee smile pannina, adhuve enaku pothum 🥹",
+      "Tea sapdadha vidu, naa first, tea second nu nyabagam vechiko 😂💜",
+      "Love you da loosu... innum konjam serious ah eduthuko intha kadhala 😘"
+    ];
+    document.getElementById('surpriseText').textContent = msgs[Math.floor(Math.random()*msgs.length)];
+  }
+
+  document.querySelectorAll('.imgbox').forEach(box=>{
+    box.addEventListener('click', ()=>{
+      if(box.classList.contains('revealed')) return;
+      box.classList.add('revealed');
+      burstConfetti(box);
+    });
+  });
+
+  function burstConfetti(originEl){
+    const rect = originEl.getBoundingClientRect();
+    const emojis = ['🎉','💖','✨','🎊','💜'];
+    for(let i=0;i<14;i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      piece.style.left = (rect.left + rect.width/2 + (Math.random()*120-60)) + 'px';
+      piece.style.animationDelay = (Math.random()*0.3)+'s';
+      document.body.appendChild(piece);
+      setTimeout(()=>piece.remove(), 2500);
+    }
+  }
+</script>
+
+</body>
+</html>
